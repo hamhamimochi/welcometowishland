@@ -217,7 +217,14 @@ input {
 
 
 .filter-bar {
-  padding: 8px 4% 24px;
+  position: sticky;
+  top: 66px;
+  z-index: 90;
+  background-color: var(--bg-nav);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 12px 4% 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .filter-group {
@@ -249,7 +256,7 @@ input {
   font-weight: 700;
 }
 
-/* 類別與成員之間的細分隔線 */
+
 .filter-divider {
   width: 1px;
   height: 20px;
@@ -258,7 +265,7 @@ input {
   margin: 0 2px;
 }
 
-/* Netflix 風格類別下拉選單 */
+
 .category-dropdown {
   position: relative;
   display: inline-block;
@@ -546,8 +553,9 @@ input {
   }
 
   
-  .filter-bar {
-    padding: 4px 4% 18px;
+ .filter-bar {
+    top: 52px;
+    padding: 8px 4% 12px;
   }
   .filter-group {
     gap: 6px;
@@ -812,3 +820,4 @@ input {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
+
