@@ -113,7 +113,12 @@ function createVideoCard(video) {
   img.src = getThumbnailUrl(video.videoId);
   img.alt = video.title;
   img.loading = "lazy";
-
+  img.onload = function() {
+    
+    if (this.naturalWidth <= 120 && this.src.includes("maxresdefault")) {
+      this.src = `https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg`;
+    }
+  };
   img.onerror = function() {
     if (this.src.includes("maxresdefault")) {
       this.src = `https://img.youtube.com/vi/${video.videoId}/hqdefault.jpg`;
