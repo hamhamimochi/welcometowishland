@@ -70,7 +70,7 @@ function loadCSVData() {
   });
 }
 
-let categoryOrder = "asc"; 
+let categoryOrder = "desc"; 
 function populateCategoryMenu() {
   const menu = document.getElementById("category-menu");
   if (!menu) return;
