@@ -302,6 +302,11 @@ document.addEventListener("DOMContentLoaded", () => {
     lastRandomId = picked.videoId;
 
     randomThumb.src = getThumbnailUrl(picked.videoId);
+    randomThumb.onload = function() {
+      if (this.naturalWidth <= 120 && this.src.includes("maxresdefault")) {
+        this.src = `https://img.youtube.com/vi/${picked.videoId}/hqdefault.jpg`;
+      }
+    };
     randomThumb.onerror = function() {
       if (this.src.includes("maxresdefault")) {
         this.src = `https://img.youtube.com/vi/${picked.videoId}/hqdefault.jpg`;

@@ -520,8 +520,14 @@ input {
     margin-right: 6px;
   }
   #search-input {
-    width: 95px;
-    font-size: 0.8rem;
+    --search-w: 95px;
+    width: calc(var(--search-w) / 0.8);
+    margin: -2.5px calc(var(--search-w) * -0.25) -2.5px 0;
+    height: 20px;
+    line-height: 20px;
+    font-size: 16px;
+    transform: scale(0.8);
+    transform-origin: left center;
   }
   .btn-outline {
     padding: 5px 10px;
@@ -820,4 +826,7 @@ input {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent);
 }
-
+@media (max-width: 380px) {
+  #search-input { --search-w: 60px; }
+  .logo { font-size: 1.15rem; }
+}
