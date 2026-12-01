@@ -329,6 +329,25 @@ input {
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
+.category-sort {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  text-align: left;
+  background: #1c1c1c;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-secondary);
+  padding: 8px 12px;
+  margin-bottom: 2px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.category-sort:hover {
+  color: var(--text-primary);
+}
 
 .category-item:hover {
   background-color: rgba(255, 255, 255, 0.08);

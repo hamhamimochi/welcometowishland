@@ -70,6 +70,7 @@ function loadCSVData() {
   });
 }
 
+let categoryOrder = "asc"; 
 function populateCategoryMenu() {
   const menu = document.getElementById("category-menu");
   if (!menu) return;
@@ -85,15 +86,20 @@ function populateCategoryMenu() {
   const uniqueSeries = [...new Set(allVideos.map(v => v.series))].sort((a, b) => {
     if (a === "外部綜藝") return 1;
     if (b === "外部綜藝") return -1;
-    const dateA = seriesOldestDate[a] || "9999-99-99";
-    const dateB = seriesOldestDate[b] || "9999-99-99";
-    return dateA.localeCompare(dateB);
+        if (!seriesOldestDate[a]) return 1;
+    if (!seriesOldestDate[b]) return -1;
+    return categoryOrder === "asc"
+      ? seriesOldestDate[a].localeCompare(seriesOldestDate[b])
+      : seriesOldestDate[b].localeCompare(seriesOldestDate[a]);
   });
 
-  menu.innerHTML = `<button type="button" class="category-item active" data-series="ALL">全部類別</button>`;
+  menu.innerHTML = `
+    <button type="button" class="category-sort" id="category-sort">⇅ ${categoryOrder === "asc" ? "由舊到新" : "由新到舊"}</button>
+    <button type="button" class="category-item${currentSeries === "ALL" ? " active" : ""}" data-series="ALL">全部類別</button>`;
   uniqueSeries.forEach(series => {
     const btn = document.createElement("button");
     btn.type = "button";
+    btn.className = "category-item" + (series === currentSeries ? " active" : "");
     btn.className = "category-item";
     btn.dataset.series = series;
     btn.textContent = series;
@@ -254,6 +260,12 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   categoryMenu.addEventListener("click", e => {
+        if (e.target.closest("#category-sort")) {
+      e.stopPropagation();
+      categoryOrder = categoryOrder === "asc" ? "desc" : "asc";
+      populateCategoryMenu();
+      return;
+    }
     const item = e.target.closest(".category-item");
     if (!item) return;
 
